@@ -10,6 +10,7 @@
     "build": "nest build",
     "prebuild": "prisma generate",
     "deploy": "nest deploy",
+    "postinstall": "prisma generate",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "start": "nest start",
     "prestart": "prisma generate",

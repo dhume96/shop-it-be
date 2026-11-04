@@ -65,8 +65,9 @@ user endpoints.
 `POST /products`, update it with `PATCH /products/:id`, or delete it with
 `DELETE /products/:id`; these write operations require a JWT bearer token.
 Products use a unique SKU and integer prices (in CRC, matching the storefront
-catalog). Apply the Product migration in `prisma/migrations` before using these
-routes against the database.
+catalog). Apply the Product table migration and following sample-data migration
+in `prisma/migrations` to create the table and load ten sample products with
+Unsplash images.
 
 ## Compile and run the project
 

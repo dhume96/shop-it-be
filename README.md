@@ -48,6 +48,17 @@ Migrations do not run automatically during app startup.
 Edit `prisma/schema.prisma` to define models. Generate the typed Prisma Client
 with `npm run prisma:generate` (also run during installation and before builds).
 
+## User and authentication API
+
+Set `JWT_SECRET` to a random secret of at least 32 characters before starting the
+app. `POST /users` creates an account and hashes its password; `POST /auth/login`
+returns a one-hour JWT bearer token. Send it as `Authorization: Bearer <token>`
+to use the protected user routes. User reads and changes are restricted to the
+authenticated user's own account; `GET /users` returns only that account.
+Passwords are never included in API responses. The initial account migration is
+in `prisma/migrations`; apply it to a Neon development branch before using the
+user endpoints.
+
 ## Compile and run the project
 
 ```bash

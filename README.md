@@ -34,12 +34,19 @@ $ npm install
 ## Neon PostgreSQL
 
 The app loads `.env.local` (or `.env`) and uses Neon’s pooled `DATABASE_URL` for
-its PostgreSQL connection. Run `neon env pull` to refresh local connection
-variables, then start the app with `npm run start`.
+its Prisma PostgreSQL connection. Run `neon env pull` to refresh local
+connection variables, then start the app with `npm run start`.
 
 `GET /health/database` runs a query against PostgreSQL and returns the connected
-database name. Use `DATABASE_URL_UNPOOLED` for schema migrations and other
-operations that require a direct connection.
+database name. The Prisma CLI reads `DATABASE_URL_UNPOOLED` for schema
+introspection and migrations. Create or switch to a Neon development branch with
+`neon checkout dev --create`, pull its environment with `neon env pull`, then use
+`npm run prisma:migrate:dev` to develop migrations there. Review and commit the
+generated migrations before applying them with `npm run prisma:migrate:deploy`.
+Migrations do not run automatically during app startup.
+
+Edit `prisma/schema.prisma` to define models. Generate the typed Prisma Client
+with `npm run prisma:generate` (also run during installation and before builds).
 
 ## Compile and run the project
 

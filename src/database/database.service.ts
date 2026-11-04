@@ -1,20 +1,30 @@
-import { Injectable, OnModuleDestroy } from '@nestjs/common';
+import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { Pool } from 'pg';
+import { PrismaPg } from '@prisma/adapter-pg';
+import { PrismaClient } from '../generated/prisma/client.js';
 
 @Injectable()
-export class DatabaseService implements OnModuleDestroy {
-  private readonly pool: Pool;
-
+export class DatabaseService
+  extends PrismaClient
+  implements OnModuleInit, OnModuleDestroy
+{
   constructor(configService: ConfigService) {
-    this.pool = new Pool({
-      connectionString: configService.getOrThrow<string>('DATABASE_URL'),
+    super({
+      adapter: new PrismaPg({
+        connectionString: configService.getOrThrow<string>('DATABASE_URL'),
+      }),
     });
   }
 
+  async onModuleInit(): Promise<void> {
+    await this.$connect();
+  }
+
   async getCurrentDatabase(): Promise<string> {
-    const result = await this.pool.query('SELECT current_database() AS database');
-    const databaseName: unknown = result.rows[0]?.database;
+    const result = await this.$queryRaw<{ database: string }[]>`
+      SELECT current_database() AS database
+    `;
+    const databaseName = result[0]?.database;
     if (typeof databaseName !== 'string') {
       throw new Error('The database did not return its name');
     }
@@ -23,6 +33,6 @@ export class DatabaseService implements OnModuleDestroy {
   }
 
   async onModuleDestroy(): Promise<void> {
-    await this.pool.end();
+    await this.$disconnect();
   }
 }

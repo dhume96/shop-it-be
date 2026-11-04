@@ -56,3 +56,4 @@ pnpm-lock.yaml
 /.history
 .neon
 .env.local
+/src/generated/prisma

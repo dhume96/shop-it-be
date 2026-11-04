@@ -9,11 +9,6 @@ export class AppController {
     private readonly databaseService: DatabaseService,
   ) {}
 
-  @Get()
-  getHello(): string {
-    return this.appService.getHello();
-  }
-
   @Get('health/database')
   async getDatabaseHealth(): Promise<{ status: 'ok'; database: string }> {
     return {

@@ -59,6 +59,15 @@ Passwords are never included in API responses. The initial account migration is
 in `prisma/migrations`; apply it to a Neon development branch before using the
 user endpoints.
 
+## Products API
+
+`GET /products` and `GET /products/:id` are public. Create a product with
+`POST /products`, update it with `PATCH /products/:id`, or delete it with
+`DELETE /products/:id`; these write operations require a JWT bearer token.
+Products use a unique SKU and integer prices (in CRC, matching the storefront
+catalog). Apply the Product migration in `prisma/migrations` before using these
+routes against the database.
+
 ## Compile and run the project
 
 ```bash

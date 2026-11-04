@@ -14,3 +14,12 @@ model User {
   firstName String
   lastName  String
 }
+
+model Product {
+  id          String @id @default(uuid()) @db.Uuid
+  sku         String @unique
+  title       String
+  price       Int
+  description String
+  imageUrl    String
+}

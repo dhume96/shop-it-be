@@ -31,6 +31,16 @@
 $ npm install
 ```
 
+## Neon PostgreSQL
+
+The app loads `.env.local` (or `.env`) and uses Neon’s pooled `DATABASE_URL` for
+its PostgreSQL connection. Run `neon env pull` to refresh local connection
+variables, then start the app with `npm run start`.
+
+`GET /health/database` runs a query against PostgreSQL and returns the connected
+database name. Use `DATABASE_URL_UNPOOLED` for schema migrations and other
+operations that require a direct connection.
+
 ## Compile and run the project
 
 ```bash

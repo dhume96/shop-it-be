@@ -35,6 +35,7 @@ yarn-error.log
 /packages/**/LICENSE
 *.tsbuildinfo
 /.nx/workspace-data
+/dist
 
 # example
 /quick-start
@@ -53,3 +54,5 @@ build/config\.gypi
 .npmrc
 pnpm-lock.yaml
 /.history
+.neon
+.env.local

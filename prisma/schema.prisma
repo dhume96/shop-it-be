@@ -22,4 +22,5 @@ model Product {
   price       Int
   description String
   imageUrl    String
+  size        String?
 }

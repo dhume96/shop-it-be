@@ -38,6 +38,7 @@ export class ProductsService {
           price: input.price,
           description: input.description,
           imageUrl: input.imageUrl,
+          size: input.size,
         },
       });
     } catch (error) {
@@ -67,6 +68,9 @@ export class ProductsService {
     }
     if (input.imageUrl !== undefined) {
       data.imageUrl = input.imageUrl;
+    }
+    if (input.size !== undefined) {
+      data.size = input.size;
     }
     if (Object.keys(data).length === 0) {
       throw new BadRequestException('At least one field is required');

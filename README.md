@@ -59,6 +59,18 @@ Passwords are never included in API responses. The initial account migration is
 in `prisma/migrations`; apply it to a Neon development branch before using the
 user endpoints.
 
+## Shopping cart API
+
+All cart endpoints require the user's bearer token and operate on that user's cart.
+`GET /cart` returns `{ userId, items }`; each item includes `productId`,
+`quantity`, and the current `product` details. A user without a cart receives an
+empty items array. `POST /cart/items` accepts `{ "productId": "<uuid>",
+"quantity": 1 }`; quantity defaults to 1 and is added to any existing quantity.
+`PATCH /cart/items/:productId` sets a positive integer quantity using
+`{ "quantity": 2 }`, and `DELETE /cart/items/:productId` removes the item.
+The mutation endpoints return the updated cart. Apply the shopping cart migration
+before using these endpoints.
+
 ## Products API
 
 `GET /products` and `GET /products/:id` are public. Create a product with

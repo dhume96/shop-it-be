@@ -14,6 +14,7 @@ model User {
   firstName String
   lastName  String
   phoneNumber String?
+  cart ShoppingCart?
 }
 
 model Product {
@@ -24,4 +25,21 @@ model Product {
   description String
   imageUrl    String
   size        String?
+  cartItems   ShoppingCartItem[]
+}
+
+model ShoppingCart {
+  userId String @id @db.Uuid
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items  ShoppingCartItem[]
+}
+
+model ShoppingCartItem {
+  cartUserId String @db.Uuid
+  productId  String @db.Uuid
+  quantity   Int    @default(1)
+  cart       ShoppingCart @relation(fields: [cartUserId], references: [userId], onDelete: Cascade)
+  product    Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@id([cartUserId, productId])
 }

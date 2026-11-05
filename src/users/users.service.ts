@@ -15,9 +15,10 @@ const publicUserSelect = {
   email: true,
   firstName: true,
   lastName: true,
+  phoneNumber: true,
 } satisfies Prisma.UserSelect;
 
-export type PublicUser = Pick<User, 'id' | 'email' | 'firstName' | 'lastName'>;
+export type PublicUser = Pick<User, 'id' | 'email' | 'firstName' | 'lastName' | 'phoneNumber'>;
 
 @Injectable()
 export class UsersService {
@@ -32,6 +33,7 @@ export class UsersService {
           password,
           firstName: input.firstName,
           lastName: input.lastName,
+          phoneNumber: input.phoneNumber,
         },
         select: publicUserSelect,
       });
@@ -89,6 +91,9 @@ export class UsersService {
     }
     if (input.lastName !== undefined) {
       data.lastName = input.lastName;
+    }
+    if (input.phoneNumber !== undefined) {
+      data.phoneNumber = input.phoneNumber;
     }
     if (Object.keys(input).length === 0) {
       throw new BadRequestException('At least one field is required');

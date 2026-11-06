@@ -13,12 +13,13 @@ import type { UpdateUserDto } from './dto/update-user.dto.js';
 const publicUserSelect = {
   id: true,
   email: true,
+  isAdmin: true,
   firstName: true,
   lastName: true,
   phoneNumber: true,
 } satisfies Prisma.UserSelect;
 
-export type PublicUser = Pick<User, 'id' | 'email' | 'firstName' | 'lastName' | 'phoneNumber'>;
+export type PublicUser = Pick<User, 'id' | 'email' | 'isAdmin' | 'firstName' | 'lastName' | 'phoneNumber'>;
 
 @Injectable()
 export class UsersService {

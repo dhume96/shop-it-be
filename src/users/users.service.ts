@@ -49,9 +49,8 @@ export class UsersService {
     }
   }
 
-  async findAllForUser(userId: string): Promise<PublicUser[]> {
+  async findAll(): Promise<PublicUser[]> {
     return this.databaseService.user.findMany({
-      where: { id: userId },
       select: publicUserSelect,
     });
   }
@@ -71,14 +70,7 @@ export class UsersService {
     return user;
   }
 
-  async updateForUser(
-    id: string,
-    userId: string,
-    input: UpdateUserDto,
-  ): Promise<PublicUser> {
-    if (id !== userId) {
-      throw new NotFoundException('User not found');
-    }
+  async update(id: string, input: UpdateUserDto): Promise<PublicUser> {
 
     const data: Prisma.UserUpdateInput = {};
     if (input.email !== undefined) {
@@ -123,10 +115,7 @@ export class UsersService {
     }
   }
 
-  async removeForUser(id: string, userId: string): Promise<PublicUser> {
-    if (id !== userId) {
-      throw new NotFoundException('User not found');
-    }
+  async remove(id: string): Promise<PublicUser> {
 
     try {
       return await this.databaseService.user.delete({

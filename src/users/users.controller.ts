@@ -10,6 +10,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import type { AuthenticatedRequest } from '../auth/authenticated-user.js';
+import { AdminGuard } from '../auth/admin.guard.js';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
 import { CreateUserDto } from './dto/create-user.dto.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
@@ -20,14 +21,15 @@ export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
   @Post()
+  @UseGuards(JwtAuthGuard, AdminGuard)
   create(@Body() input: CreateUserDto) {
     return this.usersService.create(input);
   }
 
   @Get()
-  @UseGuards(JwtAuthGuard)
-  findAll(@Req() request: AuthenticatedRequest) {
-    return this.usersService.findAllForUser(request.user.id);
+  @UseGuards(JwtAuthGuard, AdminGuard)
+  findAll() {
+    return this.usersService.findAll();
   }
 
   @Get(':id')
@@ -37,18 +39,17 @@ export class UsersController {
   }
 
   @Patch(':id')
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(JwtAuthGuard, AdminGuard)
   update(
     @Param('id') id: string,
-    @Req() request: AuthenticatedRequest,
     @Body() input: UpdateUserDto,
   ) {
-    return this.usersService.updateForUser(id, request.user.id, input);
+    return this.usersService.update(id, input);
   }
 
   @Delete(':id')
-  @UseGuards(JwtAuthGuard)
-  remove(@Param('id') id: string, @Req() request: AuthenticatedRequest) {
-    return this.usersService.removeForUser(id, request.user.id);
+  @UseGuards(JwtAuthGuard, AdminGuard)
+  remove(@Param('id') id: string) {
+    return this.usersService.remove(id);
   }
 }

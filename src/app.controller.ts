@@ -1,7 +1,9 @@
+import { ApiTags } from '@nestjs/swagger';
 import { Controller, Get } from '@nestjs/common';
 import { AppService } from './app.service.js';
 import { DatabaseService } from './database/database.service.js';
 
+@ApiTags('Health')
 @Controller()
 export class AppController {
   constructor(

@@ -1,3 +1,4 @@
+import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Transform } from 'class-transformer';
 import {
   IsEmail,
@@ -15,12 +16,14 @@ export class UpdateUserDto {
   )
   @IsEmail()
   @MaxLength(254)
+  @ApiPropertyOptional({ type: String })
   email?: string;
 
   @ValidateIf((_object, value: unknown) => value !== undefined)
   @IsString()
   @MinLength(8)
   @MaxLength(72)
+  @ApiPropertyOptional({ type: String , format: 'password' })
   password?: string;
 
   @ValidateIf((_object, value: unknown) => value !== undefined)
@@ -30,6 +33,7 @@ export class UpdateUserDto {
   @IsString()
   @MinLength(1)
   @MaxLength(100)
+  @ApiPropertyOptional({ type: String })
   firstName?: string;
 
   @ValidateIf((_object, value: unknown) => value !== undefined)
@@ -39,6 +43,7 @@ export class UpdateUserDto {
   @IsString()
   @MinLength(1)
   @MaxLength(100)
+  @ApiPropertyOptional({ type: String })
   lastName?: string;
 
   @IsOptional()
@@ -48,5 +53,6 @@ export class UpdateUserDto {
   @IsString()
   @MinLength(1)
   @MaxLength(30)
+  @ApiPropertyOptional({ type: String, nullable: true })
   phoneNumber?: string | null;
 }

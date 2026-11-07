@@ -48,6 +48,13 @@ Migrations do not run automatically during app startup.
 Edit `prisma/schema.prisma` to define models. Generate the typed Prisma Client
 with `npm run prisma:generate` (also run during installation and before builds).
 
+## API documentation
+
+With the server running, open `http://localhost:3000/docs` for the interactive
+Swagger UI, or `http://localhost:3000/docs-json` for the OpenAPI document. Use
+the **Authorize** button with a token returned by `POST /auth/login` to try
+protected endpoints. Replace `3000` with the configured `PORT` if necessary.
+
 ## User and authentication API
 
 Set `JWT_SECRET` to a random secret of at least 32 characters before starting the

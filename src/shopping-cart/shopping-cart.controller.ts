@@ -1,10 +1,13 @@
+import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
 import { Body, Controller, Delete, Get, Param, ParseUUIDPipe, Patch, Post, Req, UseGuards } from '@nestjs/common';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
 import type { AuthenticatedRequest } from '../auth/authenticated-user.js';
 import { AddCartItemDto, UpdateCartItemDto } from './dto/cart-item.dto.js';
 import { ShoppingCartService } from './shopping-cart.service.js';
 
+@ApiTags('Cart')
 @Controller('cart')
+@ApiBearerAuth()
 @UseGuards(JwtAuthGuard)
 export class ShoppingCartController {
   constructor(private readonly cart: ShoppingCartService) {}

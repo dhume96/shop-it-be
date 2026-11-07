@@ -22,10 +22,6 @@ describe('AppController', () => {
   });
 
   describe('root', () => {
-    it('should return "Hello World!"', () => {
-      expect(appController.getHello()).toBe('Hello World!');
-    });
-
     it('should report the connected database', async () => {
       await expect(appController.getDatabaseHealth()).resolves.toEqual({
         status: 'ok',

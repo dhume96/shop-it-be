@@ -1,3 +1,4 @@
+import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Transform } from 'class-transformer';
 import {
   IsInt,
@@ -18,6 +19,7 @@ export class UpdateProductDto {
   @IsString()
   @MinLength(1)
   @MaxLength(100)
+  @ApiPropertyOptional({ type: String })
   sku?: string;
 
   @ValidateIf((_object, value: unknown) => value !== undefined)
@@ -27,12 +29,14 @@ export class UpdateProductDto {
   @IsString()
   @MinLength(1)
   @MaxLength(200)
+  @ApiPropertyOptional({ type: String })
   title?: string;
 
   @ValidateIf((_object, value: unknown) => value !== undefined)
   @IsInt()
   @Min(0)
   @Max(2_147_483_647)
+  @ApiPropertyOptional({ type: Number })
   price?: number;
 
   @ValidateIf((_object, value: unknown) => value !== undefined)
@@ -42,6 +46,7 @@ export class UpdateProductDto {
   @IsString()
   @MinLength(1)
   @MaxLength(5000)
+  @ApiPropertyOptional({ type: String })
   description?: string;
 
   @ValidateIf((_object, value: unknown) => value !== undefined)
@@ -50,6 +55,7 @@ export class UpdateProductDto {
   )
   @IsUrl({ require_protocol: true })
   @MaxLength(2048)
+  @ApiPropertyOptional({ type: String })
   imageUrl?: string;
 
   @ValidateIf((_object, value: unknown) => value !== undefined)
@@ -59,5 +65,6 @@ export class UpdateProductDto {
   @IsString()
   @MinLength(1)
   @MaxLength(100)
+  @ApiPropertyOptional({ type: String })
   size?: string;
 }

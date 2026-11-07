@@ -1,5 +1,5 @@
-INSERT INTO "Product" ("id", "sku", "title", "price", "description", "imageUrl", "size")
-VALUES
+-- Add the initial catalog without overwriting existing products.
+INSERT INTO "Product" ("id", "sku", "title", "price", "description", "imageUrl", "size") VALUES
     ('10000000-0000-4000-8000-000000000001', 'sku-001', 'Collar colgante Solsticio', 40400, 'Un delicado collar dorado con colgante y acabado pulido, ideal para combinar a diario.', 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1200&q=85', 'S'),
     ('10000000-0000-4000-8000-000000000002', 'sku-002', 'Pulsera de cadena Duna', 29000, 'Una ligera pulsera de cadena dorada, ajustable y con un brillo sutil.', 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1200&q=85', '8'),
     ('10000000-0000-4000-8000-000000000003', 'sku-003', 'Pendientes colgantes Arco', 50800, 'Pendientes colgantes de líneas esculturales y acabado pulido, perfectos para cualquier ocasión.', 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=1200&q=85', '6'),
@@ -9,4 +9,5 @@ VALUES
     ('10000000-0000-4000-8000-000000000007', 'sku-007', 'Pulsera de eslabones Brisa', 31800, 'Una pulsera de eslabones dorados con un diseño moderno y un cierre seguro.', 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1200&q=85', 'L'),
     ('10000000-0000-4000-8000-000000000008', 'sku-008', 'Collar minimalista Alba', 35900, 'Un collar delicado de líneas minimalistas, perfecto para llevar solo o en capas.', 'https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=1200&q=85', 'S'),
     ('10000000-0000-4000-8000-000000000009', 'sku-009', 'Pendientes botón Nácar', 22500, 'Pendientes elegantes con un brillo nacarado y una silueta atemporal.', 'https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&w=1200&q=85', '6'),
-    ('10000000-0000-4000-8000-000000000010', 'sku-010', 'Pulsera trenzada Arena', 27400, 'Una pulsera trenzada de textura delicada que aporta un acento cálido al conjunto.', 'https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=1200&q=85', 'M');
+    ('10000000-0000-4000-8000-000000000010', 'sku-010', 'Pulsera trenzada Arena', 27400, 'Una pulsera trenzada de textura delicada que aporta un acento cálido al conjunto.', 'https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=1200&q=85', 'M')
+ON CONFLICT DO NOTHING;
